@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isuru Sanjeewa | Building Services Technology</title>
+    <meta name="description" content="Portfolio of Isuru Sanjeewa - Assistant Engineer in Training.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                fontFamily: {
+                    sans: ['"Rajdhani"', 'sans-serif'],
+                    mono: ['"Chakra Petch"', 'monospace'], 
+                },
+                extend: {
+                    colors: {
+                        brand: '#00f2ff', 
+                        brandDark: '#008c94',
+                        accent: '#ffbd00', 
+                        dark: '#050a14',
+                        cardBg: '#0f172a',
+                        lightBg: '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        .dark ::-webkit-scrollbar-thumb { background: #1e293b; border: 1px solid #334155; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border: 1px solid #e2e8f0; border-radius: 5px; }
+        .dark ::-webkit-scrollbar-thumb:hover { background: #00f2ff; }
+        ::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
+
+        .dark .text-glow { text-shadow: 0 0 10px rgba(0, 242, 255, 0.5); }
+        .text-glow { text-shadow: 0 0 10px rgba(59, 130, 246, 0.3); }
+        
+        .tech-card {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        .dark .tech-card {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: none;
+        }
+        .tech-card:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.1);
+            transform: translateY(-5px);
+        }
+        .dark .tech-card:hover {
+            border-color: #00f2ff;
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.15);
+        }
+
+        .grid-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -10;
+            pointer-events: none;
+        }
+        .dark .grid-bg {
+            background-image: 
+                linear-gradient(rgba(0, 242, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 242, 255, 0.03) 1px, transparent 1px);
+        }
+
+        .separator {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #3b82f6, transparent);
+            margin: 4rem 0;
+            opacity: 0.3;
+        }
+        .dark .separator {
+            background: linear-gradient(90deg, transparent, #00f2ff, transparent);
+        }
+
+        .gradient-text-light {
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            background-image: linear-gradient(to right, #2563eb, #0ea5e9);
+        }
+    </style>
+</head>
+<body class="antialiased bg-slate-50 text-slate-800 dark:bg-dark dark:text-slate-300 selection:bg-blue-200 dark:selection:bg-brand selection:text-black">
+
+    <div class="grid-bg"></div>
+
+    <nav class="fixed w-full z-50 bg-white/90 dark:bg-dark/90 backdrop-blur-md border-b border-slate-200 dark:border-white/5 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
+            <a href="#" class="flex flex-col">
+                <span class="text-2xl font-mono font-bold text-slate-900 dark:text-white tracking-widest">ISURU<span class="text-blue-600 dark:text-brand">.TECH</span></span>
+                <span class="text-[10px] text-slate-500 tracking-[0.3em] uppercase">System Online</span>
+            </a>
+
+            <div class="hidden xl:flex items-center gap-10">
+                <a href="#about" class="text-sm font-bold uppercase tracking-widest text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-brand transition-colors">Profile</a>
+                <a href="#experience" class="text-sm font-bold uppercase tracking-widest text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-brand transition-colors">Experience</a>
+                <a href="#skills" class="text-sm font-bold uppercase tracking-widest text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-brand transition-colors">Expertise</a>
+                <a href="#education" class="text-sm font-bold uppercase tracking-widest text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-brand transition-colors">Academic</a>
+                
+                <button id="theme-toggle" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-accent hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    <i class="fas fa-moon dark:hidden"></i>
+                    <i class="fas fa-sun hidden dark:block"></i>
+                </button>
+
+                <a href="#contact" class="px-6 py-2 border border-blue-600 dark:border-brand text-blue-600 dark:text-brand font-mono font-bold hover:bg-blue-600 hover:text-white dark:hover:bg-brand dark:hover:text-black transition-all">
+                    CONTACT ME
+                </a>
+            </div>
+
+            <div class="xl:hidden flex items-center gap-4">
+                <button id="theme-toggle-mobile" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-accent">
+                    <i class="fas fa-moon dark:hidden"></i>
+                    <i class="fas fa-sun hidden dark:block"></i>
+                </button>
+                <button id="menu-btn" class="text-slate-900 dark:text-white text-2xl"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        
+        <div id="mobile-menu" class="hidden absolute w-full bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-white/10 p-6 flex flex-col gap-4 shadow-2xl">
+            <a href="#about" class="text-slate-700 dark:text-slate-300 font-mono uppercase">Profile</a>
+            <a href="#experience" class="text-slate-700 dark:text-slate-300 font-mono uppercase">Experience</a>
+            <a href="#skills" class="text-slate-700 dark:text-slate-300 font-mono uppercase">Expertise</a>
+            <a href="#education" class="text-slate-700 dark:text-slate-300 font-mono uppercase">Academic</a>
+            <a href="#contact" class="text-blue-600 dark:text-brand font-mono uppercase font-bold">Contact</a>
+        </div>
+    </nav>
+
+    <section class="min-h-screen flex items-center pt-24 relative overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-100/50 dark:bg-brand/5 rounded-full blur-[120px] -z-10 animate-pulse transition-colors duration-500"></div>
+
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <div class="lg:col-span-7 space-y-8">
+                <div class="inline-flex items-center gap-3 px-4 py-2 border border-blue-400/30 dark:border-accent/20 bg-blue-50 dark:bg-accent/5 text-blue-700 dark:text-accent text-sm font-mono tracking-widest uppercase">
+                    <i class="fas fa-hard-hat"></i> Assistant Engineer (Training)
+                </div>
+                
+                <h1 class="text-6xl lg:text-8xl font-sans font-bold text-slate-900 dark:text-white uppercase leading-none tracking-tight">
+                    Isuru <br>
+                    <span class="dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand dark:via-cyan-100 dark:to-white text-glow gradient-text-light">Sanjeewa</span>
+                </h1>
+                
+                <div class="flex items-center gap-4 border-l-4 border-blue-600 dark:border-brand pl-6">
+                    <div>
+                        <h2 class="text-2xl text-slate-800 dark:text-white font-bold uppercase tracking-wide">B.Tech Undergraduate</h2>
+                        <p class="text-slate-500 dark:text-slate-400 font-mono text-sm mt-1 uppercase">Building Services Technology | Industrial Engineering</p>
+                    </div>
+                </div>
+
+                <p class="text-slate-600 dark:text-slate-300 text-lg max-w-2xl leading-relaxed font-light">
+                    I am a dedicated student currently studying for a degree in a government university. My primary objective is to complete my industrial training, gain valuable industry experience, and contribute significantly to the development of my future company as a perfect employee.
+                </p>
+
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="cv.pdf" download class="px-6 py-4 bg-blue-600 dark:bg-brand text-white dark:text-black font-bold font-mono uppercase tracking-widest hover:bg-blue-700 dark:hover:bg-white transition-all shadow-lg dark:shadow-[0_0_20px_rgba(0,242,255,0.4)] flex items-center gap-2">
+                        <i class="fas fa-file-download"></i> Download CV
+                    </a>
+                    
+                    <a href="tel:0776673654" class="px-6 py-4 bg-green-500 text-white font-bold font-mono uppercase tracking-widest hover:bg-green-600 transition-all shadow-lg dark:shadow-[0_0_20px_rgba(34,197,94,0.3)] flex items-center gap-2">
+                        <i class="fas fa-phone-alt"></i> Call Now
+                    </a>
+
+                    <a href="#contact" class="px-6 py-4 border border-blue-600 dark:border-brand text-blue-600 dark:text-brand font-bold font-mono uppercase tracking-widest hover:bg-blue-600 hover:text-white dark:hover:bg-brand dark:hover:text-black transition-all flex items-center gap-2">
+                        <i class="fas fa-paper-plane"></i> Contact
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-3 gap-6 pt-8 border-t border-slate-200 dark:border-white/10">
+                    <div>
+                        <div class="text-3xl font-bold text-slate-900 dark:text-white">9+</div>
+                        <div class="text-xs text-slate-500 font-mono uppercase">Months Exp</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-slate-900 dark:text-white">B.Tech</div>
+                        <div class="text-xs text-slate-500 font-mono uppercase">Undergraduate</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-slate-900 dark:text-white">UOVT</div>
+                        <div class="text-xs text-slate-500 font-mono uppercase">University</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 flex justify-center relative">
+                <div class="relative w-80 h-80 md:w-[450px] md:h-[450px] group">
+                    <div class="absolute inset-[-20px] border border-dashed border-slate-300 dark:border-slate-700 rounded-full animate-[spin_30s_linear_infinite] z-0"></div>
+                    <div class="absolute inset-[-10px] border-t border-blue-500 dark:border-brand rounded-full w-full h-full rotate-45 z-0"></div>
+                    
+                    <div class="absolute inset-0 rounded-full overflow-hidden border-4 border-white dark:border-slate-800 bg-slate-200 dark:bg-slate-900 shadow-2xl flex items-center justify-center relative z-10">
+                        <i class="fas fa-user absolute text-6xl text-slate-400 dark:text-slate-700 z-0"></i>
+                        <img src="profile.jpg" alt="Isuru Sanjeewa" class="w-full h-full object-cover relative z-10 transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    
+                    <div class="absolute bottom-0 -right-4 md:-right-8 bg-white/90 dark:bg-dark/90 backdrop-blur border border-blue-200 dark:border-brand/50 p-4 shadow-xl dark:shadow-2xl flex gap-4 items-center animate-bounce delay-700 rounded-lg z-20">
+                        <i class="fas fa-check-circle text-3xl text-blue-600 dark:text-brand"></i>
+                        <div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 font-bold uppercase">Training Status</div>
+                            <div class="text-lg font-bold text-slate-900 dark:text-white">READY</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="separator"></div>
+
+    <section id="about" class="py-20 relative">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-blue-600 dark:text-brand font-mono text-sm tracking-[0.2em] mb-4">// PROFESSIONAL_PROFILE</h2>
+            <h3 class="text-4xl font-sans font-bold text-slate-900 dark:text-white uppercase mb-8">Engineering & Growth</h3>
+            
+            <div class="text-slate-600 dark:text-slate-400 text-lg leading-relaxed space-y-6 text-justify">
+                <p>
+                    Currently an Undergraduate at the <strong>University of Vocational Technology</strong>, pursuing my B.Tech in Building Services Technology. My academic journey is built on a strong foundation from MR/ Deiyandara National School.
+                </p>
+                <p>
+                    I am highly focused on completing my industrial training to take full advantage of the skills and experiences available in this field. I bring a positive approach to problems and a hard-working mindset to every project I undertake.
+                </p>
+                <p>
+                    My ultimate professional objective is to become a highly dependable, "perfect employee" who drives continuous development and success for the company I work with.
+                </p>
+            </div>
+            
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="p-4 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50 rounded flex flex-col items-center gap-2 text-center shadow-sm">
+                    <i class="fas fa-id-card text-2xl text-slate-400 dark:text-slate-500"></i>
+                    <div class="text-xs text-slate-500 uppercase">NIC Number</div>
+                    <div class="text-slate-900 dark:text-white font-mono font-bold">991022570V</div>
+                </div>
+                <div class="p-4 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50 rounded flex flex-col items-center gap-2 text-center shadow-sm">
+                    <i class="fas fa-birthday-cake text-2xl text-slate-400 dark:text-slate-500"></i>
+                    <div class="text-xs text-slate-500 uppercase">Date of Birth</div>
+                    <div class="text-slate-900 dark:text-white font-mono font-bold">11/04/1999</div>
+                </div>
+                <div class="p-4 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50 rounded flex flex-col items-center gap-2 text-center shadow-sm">
+                    <i class="fas fa-car text-2xl text-slate-400 dark:text-slate-500"></i>
+                    <div class="text-xs text-slate-500 uppercase">Driving License</div>
+                    <div class="text-slate-900 dark:text-white font-mono font-bold">B3867274</div>
+                </div>
+                <div class="p-4 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50 rounded flex flex-col items-center gap-2 text-center shadow-sm">
+                    <i class="fas fa-tint text-2xl text-red-500"></i>
+                    <div class="text-xs text-slate-500 uppercase">Blood Group</div>
+                    <div class="text-slate-900 dark:text-white font-mono font-bold">B+</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="py-24 bg-white dark:bg-slate-900/30 border-y border-slate-100 dark:border-transparent">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-blue-600 dark:text-brand font-mono text-sm tracking-[0.2em] mb-2">// CAREER_TRAJECTORY</h2>
+            <h3 class="text-4xl font-sans font-bold text-slate-900 dark:text-white uppercase mb-16">Operational Experience</h3>
+
+            <div class="relative border-l-2 border-slate-300 dark:border-slate-800 ml-4 md:ml-0 space-y-20">
+                
+                <div class="relative md:pl-12 pl-8">
+                    <div class="absolute -left-[10px] top-0 w-5 h-5 bg-white dark:bg-dark border-4 border-blue-500 dark:border-brand rounded-full dark:shadow-[0_0_10px_#00f2ff]"></div>
+                    <div class="md:absolute md:-left-40 md:top-0 md:text-right w-32 mb-2 md:mb-0">
+                        <span class="text-blue-600 dark:text-brand font-mono font-bold text-lg">Experience</span>
+                        <div class="text-xs text-slate-500 uppercase mt-1">6 Months</div>
+                    </div>
+
+                    <div class="tech-card p-8 rounded-xl">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                            <div>
+                                <h4 class="text-2xl font-bold text-slate-900 dark:text-white uppercase">Assistant Engineer (Training)</h4>
+                                <div class="text-slate-600 dark:text-slate-400 font-mono">Asitute Engineering (PVT) Ltd</div>
+                            </div>
+                            <span class="bg-blue-100 dark:bg-brand/10 text-blue-700 dark:text-brand px-3 py-1 rounded text-xs font-bold uppercase border border-blue-200 dark:border-brand/20 mt-2 md:mt-0">Completed</span>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm">Successfully completed six months of intensive working experience, gaining practical industry exposure under the guidance of Mr. Jagath Wickramasekara (M.D).</p>
+                    </div>
+                </div>
+
+                <div class="relative md:pl-12 pl-8">
+                    <div class="absolute -left-[10px] top-0 w-5 h-5 bg-white dark:bg-dark border-4 border-yellow-500 dark:border-accent rounded-full dark:shadow-[0_0_10px_#ffbd00]"></div>
+                    <div class="md:absolute md:-left-40 md:top-0 md:text-right w-32 mb-2 md:mb-0">
+                        <span class="text-yellow-600 dark:text-accent font-mono font-bold text-lg">Experience</span>
+                        <div class="text-xs text-slate-500 uppercase mt-1">3 Months</div>
+                    </div>
+
+                    <div class="tech-card p-8 rounded-xl">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                            <div>
+                                <h4 class="text-2xl font-bold text-slate-900 dark:text-white uppercase">Assistant Engineer (Training)</h4>
+                                <div class="text-slate-600 dark:text-slate-400 font-mono">Heyleys Fentons Limited</div>
+                            </div>
+                            <span class="bg-yellow-100 dark:bg-accent/10 text-yellow-700 dark:text-accent px-3 py-1 rounded text-xs font-bold uppercase border border-yellow-200 dark:border-accent/20 mt-2 md:mt-0">Completed</span>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm">Successfully completed three months of working experience, further developing engineering principles in a corporate environment.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-blue-600 dark:text-brand font-mono text-sm tracking-[0.2em] mb-2">// CAPABILITIES_MATRIX</h2>
+            <h3 class="text-4xl font-sans font-bold text-slate-900 dark:text-white uppercase mb-16">Core Competencies</h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="tech-card p-8 rounded-lg">
+                    <h4 class="text-xl text-slate-900 dark:text-white font-bold uppercase mb-6 flex items-center gap-2">
+                        <i class="fas fa-brain text-blue-600 dark:text-brand"></i> Professional Skills
+                    </h4>
+                    <ul class="space-y-4">
+                        <li class="bg-slate-50 dark:bg-slate-900/50 p-3 rounded border-l-4 border-blue-500 dark:border-brand text-slate-700 dark:text-slate-300 text-sm flex justify-between shadow-sm dark:shadow-none">
+                            <span class="font-semibold">Complex Problem Solver</span> <i class="fas fa-check text-blue-600 dark:text-brand"></i>
+                        </li>
+                        <li class="bg-slate-50 dark:bg-slate-900/50 p-3 rounded border-l-4 border-blue-500 dark:border-brand text-slate-700 dark:text-slate-300 text-sm flex justify-between shadow-sm dark:shadow-none">
+                            <span class="font-semibold">Teamwork & Collaboration</span> <i class="fas fa-check text-blue-600 dark:text-brand"></i>
+                        </li>
+                        <li class="bg-slate-50 dark:bg-slate-900/50 p-3 rounded border-l-4 border-blue-500 dark:border-brand text-slate-700 dark:text-slate-300 text-sm flex justify-between shadow-sm dark:shadow-none">
+                            <span class="font-semibold">Positive Approach to Problems</span> <i class="fas fa-check text-blue-600 dark:text-brand"></i>
+                        </li>
+                        <li class="bg-slate-50 dark:bg-slate-900/50 p-3 rounded border-l-4 border-blue-500 dark:border-brand text-slate-700 dark:text-slate-300 text-sm flex justify-between shadow-sm dark:shadow-none">
+                            <span class="font-semibold">Hard Working & Dedicated</span> <i class="fas fa-check text-blue-600 dark:text-brand"></i>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="tech-card p-8 rounded-lg">
+                    <h4 class="text-xl text-slate-900 dark:text-white font-bold uppercase mb-6 flex items-center gap-2">
+                        <i class="fas fa-language text-yellow-600 dark:text-accent"></i> Communication & Languages
+                    </h4>
+                    <ul class="space-y-4">
+                        <li class="bg-slate-50 dark:bg-slate-900/50 p-4 rounded border-l-4 border-yellow-500 dark:border-accent text-slate-700 dark:text-slate-300 flex items-center gap-4 shadow-sm dark:shadow-none">
+                            <div class="w-12 h-12 bg-white dark:bg-slate-800 rounded-full flex items-center justify-center text-yellow-600 dark:text-accent font-bold shadow-sm">EN</div>
+                            <div>
+                                <h5 class="font-bold text-slate-900 dark:text-white uppercase">English</h5>
+                                <p class="text-xs text-slate-500 font-medium">Professional Proficiency</p>
+                            </div>
+                        </li>
+                        <li class="bg-slate-50 dark:bg-slate-900/50 p-4 rounded border-l-4 border-yellow-500 dark:border-accent text-slate-700 dark:text-slate-300 flex items-center gap-4 shadow-sm dark:shadow-none">
+                            <div class="w-12 h-12 bg-white dark:bg-slate-800 rounded-full flex items-center justify-center text-yellow-600 dark:text-accent font-bold shadow-sm">SI</div>
+                            <div>
+                                <h5 class="font-bold text-slate-900 dark:text-white uppercase">Sinhala</h5>
+                                <p class="text-xs text-slate-500 font-medium">Native Proficiency</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="py-24 bg-white dark:bg-slate-900/30 border-y border-slate-100 dark:border-transparent">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-blue-600 dark:text-brand font-mono text-sm tracking-[0.2em] mb-2">// KNOWLEDGE_BASE</h2>
+            <h3 class="text-4xl font-sans font-bold text-slate-900 dark:text-white uppercase mb-12">Academic Qualifications</h3>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <div class="tech-card p-8 rounded-xl relative overflow-hidden lg:col-span-3">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 dark:opacity-5 text-slate-500"><i class="fas fa-graduation-cap text-9xl"></i></div>
+                    <h4 class="text-2xl font-bold text-slate-900 dark:text-white uppercase">Undergraduate</h4>
+                    <p class="text-blue-600 dark:text-brand font-mono text-lg mt-2 font-bold">University of Vocational Technology</p>
+                    <div class="inline-block bg-blue-100 dark:bg-brand text-blue-800 dark:text-black font-bold text-xs px-3 py-1.5 rounded mt-3 uppercase border border-blue-200 dark:border-transparent">B.tech in Building Services Technology</div>
+                </div>
+
+                <div class="tech-card p-8 rounded-xl relative overflow-hidden lg:col-span-1 border-t-4 border-t-yellow-500 dark:border-t-accent">
+                    <div class="absolute top-0 right-0 p-4 opacity-5 text-slate-500"><i class="fas fa-school text-6xl"></i></div>
+                    <h4 class="text-xl font-bold text-slate-900 dark:text-white uppercase">Advanced Level</h4>
+                    <p class="text-slate-600 dark:text-slate-400 font-mono text-sm mt-2 font-medium">MR/ Deiyandara National School</p>
+                </div>
+
+                <div class="tech-card p-8 rounded-xl relative overflow-hidden lg:col-span-1 border-t-4 border-t-purple-500">
+                    <div class="absolute top-0 right-0 p-4 opacity-5 text-slate-500"><i class="fas fa-book text-6xl"></i></div>
+                    <h4 class="text-xl font-bold text-slate-900 dark:text-white uppercase">Ordinary Level</h4>
+                    <p class="text-slate-600 dark:text-slate-400 font-mono text-sm mt-2 font-medium">MR/ Katiyape Maha Vidyalaya</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 border-t border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-center text-3xl font-bold text-slate-900 dark:text-white uppercase mb-12">Referees</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="tech-card p-6 text-center">
+                    <div class="w-16 h-16 bg-blue-50 dark:bg-slate-800 rounded-full mx-auto flex items-center justify-center mb-4 text-blue-600 dark:text-brand text-2xl border border-blue-100 dark:border-transparent"><i class="fas fa-user-tie"></i></div>
+                    <h4 class="text-slate-900 dark:text-white font-bold text-lg">Mrs. Madhavi Perera</h4>
+                    <p class="text-xs text-slate-500 uppercase mt-1 font-semibold">Head of Department - UOVT</p>
+                    <div class="mt-4 text-sm text-slate-600 dark:text-slate-400 font-medium">
+                        <p><i class="fas fa-phone-alt mr-2 text-blue-500"></i> 077-3318612</p>
+                        <p class="mt-1"><i class="fas fa-envelope mr-2 text-blue-500"></i> madhavi.perera@uovt.ac.lk</p>
+                    </div>
+                </div>
+                <div class="tech-card p-6 text-center">
+                    <div class="w-16 h-16 bg-yellow-50 dark:bg-slate-800 rounded-full mx-auto flex items-center justify-center mb-4 text-yellow-600 dark:text-accent text-2xl border border-yellow-100 dark:border-transparent"><i class="fas fa-user-tie"></i></div>
+                    <h4 class="text-slate-900 dark:text-white font-bold text-lg">MR. Jagath Wickramasekara</h4>
+                    <p class="text-xs text-slate-500 uppercase mt-1 font-semibold">M.D - Asitute Engineering (Pvt) Ltd</p>
+                    <div class="mt-4 text-sm text-slate-600 dark:text-slate-400 font-medium">
+                        <p><i class="fas fa-phone-alt mr-2 text-yellow-500"></i> 077-3543203</p>
+                        <p class="mt-1"><i class="fas fa-envelope mr-2 text-yellow-500"></i> info@asitutelanka.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-32 bg-slate-100 dark:bg-dark relative overflow-hidden border-t border-slate-200 dark:border-slate-800 transition-colors">
+        <div class="absolute -left-20 -bottom-20 w-96 h-96 bg-blue-200/40 dark:bg-brand/5 rounded-full blur-[100px]"></div>
+
+        <div class="max-w-5xl mx-auto px-6 text-center relative z-10">
+            <h2 class="text-blue-600 dark:text-brand font-mono text-sm tracking-[0.2em] mb-4">// TRANSMISSION_LINK</h2>
+            <h3 class="text-5xl font-sans font-bold text-slate-900 dark:text-white uppercase mb-8">Initiate Contact</h3>
+            <p class="text-slate-600 dark:text-slate-400 text-lg mb-12 max-w-2xl mx-auto">
+                Ready to contribute to the development of your company. Contact me for opportunities in Building Services and Engineering.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-16">
+                <a href="tel:0776673654" class="group tech-card p-6 flex flex-col items-center justify-center gap-4 hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors cursor-pointer">
+                    <div class="w-14 h-14 bg-green-100 dark:bg-slate-800 rounded-full flex items-center justify-center text-green-600 group-hover:bg-green-600 group-hover:text-white dark:text-green-500 transition-all">
+                        <i class="fas fa-phone-alt text-2xl"></i>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-xs text-slate-500 uppercase font-bold mb-1">Call Now</div>
+                        <div class="text-slate-900 dark:text-white font-mono text-lg font-bold">077 667 3654</div>
+                    </div>
+                </a>
+
+                <a href="mailto:isurusanjeewa21@gmail.com" class="group tech-card p-6 flex flex-col items-center justify-center gap-4 hover:bg-blue-50 dark:hover:bg-brand/10 transition-colors cursor-pointer">
+                    <div class="w-14 h-14 bg-blue-100 dark:bg-slate-800 rounded-full flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white dark:text-slate-400 dark:group-hover:bg-brand dark:group-hover:text-black transition-all">
+                        <i class="fas fa-envelope text-2xl"></i>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-xs text-slate-500 uppercase font-bold mb-1">Email Address</div>
+                        <div class="text-slate-900 dark:text-white font-mono text-sm break-all font-bold">isurusanjeewa21@gmail.com</div>
+                    </div>
+                </a>
+
+                <div class="group tech-card p-6 flex flex-col items-center justify-center gap-4 hover:bg-yellow-50 dark:hover:bg-accent/10 transition-colors">
+                    <div class="w-14 h-14 bg-yellow-100 dark:bg-slate-800 rounded-full flex items-center justify-center text-yellow-600 group-hover:bg-yellow-600 group-hover:text-white dark:text-slate-400 dark:group-hover:bg-accent dark:group-hover:text-black transition-all">
+                        <i class="fas fa-map-marker-alt text-2xl"></i>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-xs text-slate-500 uppercase font-bold mb-1">Location</div>
+                        <div class="text-slate-900 dark:text-white font-mono text-xs font-bold leading-relaxed">Maduruppa Watta, Katiyape South, Deiyandara</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-20 pt-8 border-t border-slate-300 dark:border-slate-900 flex flex-col md:flex-row justify-between items-center text-xs font-mono text-slate-500 dark:text-slate-600 font-bold gap-4">
+                <p>LOCATION: MATARA, SRI LANKA</p>
+                <p>&copy; <script>document.write(new Date().getFullYear())</script> ISURU SANJEEWA. ALL RIGHTS RESERVED.</p>
+                <p>STATUS: <span class="text-green-600 dark:text-green-500">AVAILABLE</span></p>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        // Dark Mode Toggle Logic
+        const themeToggleBtns = document.querySelectorAll('#theme-toggle, #theme-toggle-mobile');
+        const htmlElement = document.documentElement;
+
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlElement.classList.add('dark');
+        } else {
+            htmlElement.classList.remove('dark');
+        }
+
+        themeToggleBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                htmlElement.classList.toggle('dark');
+                if (htmlElement.classList.contains('dark')) {
+                    localStorage.theme = 'dark';
+                } else {
+                    localStorage.theme = 'light';
+                }
+            });
+        });
+
+        // Mobile Menu
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        const revealAnim = (elem, delay = 0) => {
+            gsap.from(elem, {
+                scrollTrigger: {
+                    trigger: elem,
+                    start: "top 85%",
+                },
+                y: 60,
+                opacity: 0,
+                duration: 1.2,
+                delay: delay,
+                ease: "power3.out"
+            });
+        };
+
+        document.querySelectorAll('section h2, section h3').forEach(el => revealAnim(el));
+        document.querySelectorAll('.tech-card').forEach((el, index) => revealAnim(el, index * 0.1));
+
+        gsap.from("h1", { y: 100, opacity: 0, duration: 1.5, ease: "power4.out" });
+        gsap.from(".border-l-4", { x: -50, opacity: 0, duration: 1, delay: 0.5 });
+    </script>
+</body>
+</html>
